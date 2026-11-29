@@ -1,0 +1,282 @@
+/* motion-craft.css — shared motion craft layer, loaded last on every page.
+   Additive only: every rule here either plays on load or is triggered by the
+   `.is-in` class that motion.js already sets. No hidden state exists without
+   JavaScript, so a failed script leaves the page complete.
+   Transform, opacity and clip-path only. No loops, no RGB, no new tokens. */
+
+/* ── 1. micro-interactions, all pages ───────────────────────────── */
+
+/* disclosure: the answer settles in rather than snapping */
+.acc details > div { animation: mc-settle .28s var(--bindu-ease) both; }
+@keyframes mc-settle {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* tab panels cross-fade with a 6px rise */
+[role="tabpanel"].is-active { animation: mc-panel .32s var(--bindu-ease) both; }
+@keyframes mc-panel {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* filtered catalogue items settle in when a filter re-shows them */
+[data-filter] [data-kind]:not([hidden]) { animation: mc-filter .3s var(--bindu-ease) both; }
+@keyframes mc-filter {
+  from { opacity: 0; transform: translateY(5px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* media plates: a slow push-in on hover, only where the card already clips */
+.pbento__cell--media img { transition: transform .9s var(--bindu-ease), filter .5s var(--bindu-ease); }
+.pbento__cell--media:hover img { transform: scale(1.035); }
+
+/* footer links: underline draws in from the text baseline */
+.ftr a {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+  transition: color var(--bindu-dur), text-decoration-color var(--bindu-dur) var(--bindu-ease),
+              text-underline-offset var(--bindu-dur) var(--bindu-ease);
+}
+.ftr a:hover, .ftr a:focus-visible {
+  text-decoration-color: currentColor;
+  text-underline-offset: 5px;
+}
+
+/* ── 2. reduced motion: nothing above may move ──────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .acc details > div,
+  [role="tabpanel"].is-active,
+  [data-filter] [data-kind]:not([hidden]) { animation: none !important; }
+  .pbento__cell--media img { transition: none !important; }
+  .pbento__cell--media:hover img { transform: none; }
+  .ftr a { text-decoration-color: currentColor; text-underline-offset: 3px; }
+}
+
+/* Only play the load choreography when motion is welcome. */
+@media (prefers-reduced-motion: no-preference) {
+
+  /* ── 3. homepage: hero entrance ───────────────────────────────
+     The restored hero has no data-reveal, so it gets its own timed
+     sequence. The title rises on transform only (never opacity) so
+     the largest paint is not delayed. */
+  body[data-page="home"] .hero__prism img { animation: mc-settle-in 1.8s var(--bindu-ease) both; }
+  body[data-page="home"] .hero__inner > *:not(.hero__facts) { animation: mc-hero-rise .9s var(--bindu-ease) both; }
+  body[data-page="home"] .hero__title { animation-name: mc-hero-title; }
+  body[data-page="home"] .hero__inner > :nth-child(1) { animation-delay: .05s; }
+  body[data-page="home"] .hero__inner > :nth-child(2) { animation-delay: .10s; }
+  body[data-page="home"] .hero__inner > :nth-child(3) { animation-delay: .16s; }
+  body[data-page="home"] .hero__inner > :nth-child(4) { animation-delay: .24s; }
+  body[data-page="home"] .hero__inner > :nth-child(5) { animation-delay: .30s; }
+  body[data-page="home"] .hero__inner > :nth-child(6) { animation-delay: .35s; }
+  body[data-page="home"] .hero__inner > :nth-child(7) { animation-delay: .40s; }
+  body[data-page="home"] .hero__facts li { animation: mc-hero-rise .8s var(--bindu-ease) both; }
+  body[data-page="home"] .hero__facts li:nth-child(1) { animation-delay: .44s; }
+  body[data-page="home"] .hero__facts li:nth-child(2) { animation-delay: .49s; }
+  body[data-page="home"] .hero__facts li:nth-child(3) { animation-delay: .54s; }
+  body[data-page="home"] .hero__facts li:nth-child(4) { animation-delay: .59s; }
+  body[data-page="home"] .hero__pause { animation: mc-hero-rise .8s var(--bindu-ease) .7s both; }
+
+  @keyframes mc-settle-in { from { transform: scale(1.045); } to { transform: none; } }
+  @keyframes mc-hero-rise {
+    from { opacity: 0; transform: translateY(22px); }
+    to   { opacity: 1; transform: none; }
+  }
+  /* transform only — keeps the H1's first paint immediate */
+  @keyframes mc-hero-title {
+    from { transform: translateY(26px); clip-path: inset(0 0 8% 0); }
+    to   { transform: none; clip-path: inset(0); }
+  }
+
+  /* ── 4. homepage section identities ───────────────────────────
+     Each section moves a different edge, in its own direction. */
+
+  /* trust strip: a ruled line of facts resolves left to right */
+  @supports (animation-timeline: view()) {
+    body[data-page="home"] .trust-strip__list > * {
+      animation: mc-line-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+    @keyframes mc-line-in {
+      from { opacity: 0; transform: translateX(-14px); }
+      to   { opacity: 1; transform: none; }
+    }
+  }
+
+  /* fit: the qualifying columns step up, one after another */
+  body[data-page="home"] .who-fund--fit.is-in .who-fund__col { animation: mc-step .7s var(--bindu-ease) both; }
+  body[data-page="home"] .who-fund--fit.is-in .who-fund__col:nth-child(2) { animation-delay: .08s; }
+  body[data-page="home"] .who-fund--fit.is-in .who-fund__col:nth-child(3) { animation-delay: .16s; }
+  @keyframes mc-step { from { transform: translateY(18px); } to { transform: none; } }
+
+  /* facts: each number scans up out of its own rule */
+  body[data-page="home"] .stats.is-in > * { animation: mc-scan .7s var(--bindu-ease) both; }
+  body[data-page="home"] .stats.is-in > *:nth-child(2) { animation-delay: .06s; }
+  body[data-page="home"] .stats.is-in > *:nth-child(3) { animation-delay: .12s; }
+  body[data-page="home"] .stats.is-in > *:nth-child(4) { animation-delay: .18s; }
+  body[data-page="home"] .stats.is-in > *:nth-child(5) { animation-delay: .24s; }
+  body[data-page="home"] .stats.is-in > *:nth-child(6) { animation-delay: .30s; }
+  body[data-page="home"] .stats.is-in > *:nth-child(7) { animation-delay: .36s; }
+  body[data-page="home"] .stats.is-in > *:nth-child(8) { animation-delay: .42s; }
+  @keyframes mc-scan {
+    from { clip-path: inset(0 0 100% 0); transform: translateY(10px); }
+    to   { clip-path: inset(0); transform: none; }
+  }
+
+  /* problems: copy presses in from the left, the media plate answers from below */
+  body[data-page="home"] #problems .hp-copy.is-in { animation: mc-press-left .8s var(--bindu-ease) both; }
+  body[data-page="home"] #problems .hp-media.is-in { animation: mc-plate-up 1s var(--bindu-ease) both; }
+  @keyframes mc-press-left { from { transform: translateX(-26px); } to { transform: none; } }
+  @keyframes mc-plate-up {
+    from { clip-path: inset(0 0 100% 0); transform: translateY(14px); }
+    to   { clip-path: inset(0); transform: none; }
+  }
+
+  /* model: the copy leads, the published pool panel follows */
+  body[data-page="home"] #model .split__copy.is-in { animation: mc-press-left .8s var(--bindu-ease) both; }
+  body[data-page="home"] #model .panel.is-in { animation: mc-plate-right 1s var(--bindu-ease) both; }
+  @keyframes mc-plate-right {
+    from { clip-path: inset(0 0 0 100%); transform: translateX(16px); }
+    to   { clip-path: inset(0); transform: none; }
+  }
+
+  /* workspace: the window itself opens once its head has landed */
+  body[data-page="home"] .cws:has(.cws-head.is-in) .cws-grid { animation: mc-window .9s var(--bindu-ease) both; }
+  @keyframes mc-window {
+    from { opacity: .001; transform: scale(.965) translateY(18px); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  /* how: the five gates light in sequence once the head has landed */
+  body[data-page="home"] .gates-section:has(.section-head.is-in) .gate-node { animation: mc-gate .6s var(--bindu-ease) both; }
+  body[data-page="home"] .gates-section:has(.section-head.is-in) .gate-node:nth-child(2) { animation-delay: .07s; }
+  body[data-page="home"] .gates-section:has(.section-head.is-in) .gate-node:nth-child(3) { animation-delay: .14s; }
+  body[data-page="home"] .gates-section:has(.section-head.is-in) .gate-node:nth-child(4) { animation-delay: .21s; }
+  body[data-page="home"] .gates-section:has(.section-head.is-in) .gate-node:nth-child(5) { animation-delay: .28s; }
+  @keyframes mc-gate {
+    from { opacity: .001; transform: scale(.94); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  /* deliverables: each block rises out of the floor, in order */
+  body[data-page="home"] .story-section:has(.section-head.is-in) .story-block { animation: mc-block-up .8s var(--bindu-ease) both; }
+  body[data-page="home"] .story-section:has(.section-head.is-in) .story-block:nth-of-type(2) { animation-delay: .09s; }
+  body[data-page="home"] .story-section:has(.section-head.is-in) .story-block:nth-of-type(3) { animation-delay: .18s; }
+  body[data-page="home"] .story-section:has(.section-head.is-in) .story-block:nth-of-type(4) { animation-delay: .27s; }
+  @keyframes mc-block-up {
+    from { clip-path: inset(0 0 100% 0); transform: translateY(20px); }
+    to   { clip-path: inset(0); transform: none; }
+  }
+
+  /* plans: the cards are dealt upward, the lead card last */
+  body[data-page="home"] .pp-grid.is-in .pp-card { animation: mc-deal .85s var(--bindu-ease) both; }
+  body[data-page="home"] .pp-grid.is-in .pp-card:nth-child(2) { animation-delay: .08s; }
+  body[data-page="home"] .pp-grid.is-in .pp-card:nth-child(3) { animation-delay: .16s; }
+  body[data-page="home"] .pp-grid.is-in .pp-card--hero { animation-delay: .24s; }
+  @keyframes mc-deal {
+    from { clip-path: inset(10% 0 0 0); transform: translateY(24px) scale(.985); }
+    to   { clip-path: inset(0); transform: none; }
+  }
+
+  /* planner: the gauge and its bars ease to each new figure */
+  body[data-page="home"] .gauge__ring { transition: stroke-dashoffset .6s var(--bindu-ease); }
+  body[data-page="home"] .panel__pod { transition: transform var(--bindu-dur) var(--bindu-ease), border-color var(--bindu-dur), box-shadow var(--bindu-dur); }
+  body[data-page="home"] .panel__pod:hover { transform: translateY(-2px); }
+
+  /* pilot: the two cards tip up into place */
+  body[data-page="home"] #pilot-band:has(.section-head.is-in) .pilot-card { animation: mc-tip-up .8s var(--bindu-ease) both; }
+  body[data-page="home"] #pilot-band:has(.section-head.is-in) .pilot-card:nth-child(2) { animation-delay: .1s; }
+  @keyframes mc-tip-up {
+    from { transform: translateY(22px) rotate(-1.1deg); }
+    to   { transform: none; }
+  }
+
+  /* compare: the table rows settle from the right */
+  body[data-page="home"] .cmp-wrap.is-in { animation: mc-plate-right 1s var(--bindu-ease) both; }
+
+  /* trust: the bento cards alternate their entry edge */
+  body[data-page="home"] .trust-bento.is-in > * { animation: mc-card-in .8s var(--bindu-ease) both; }
+  body[data-page="home"] .trust-bento.is-in > *:nth-child(even) { animation-name: mc-card-in-right; }
+  body[data-page="home"] .trust-bento.is-in > *:nth-child(2) { animation-delay: .07s; }
+  body[data-page="home"] .trust-bento.is-in > *:nth-child(3) { animation-delay: .14s; }
+  body[data-page="home"] .trust-bento.is-in > *:nth-child(4) { animation-delay: .21s; }
+  @keyframes mc-card-in { from { transform: translateX(-18px); clip-path: inset(0 100% 0 0); } to { transform: none; clip-path: inset(0); } }
+  @keyframes mc-card-in-right { from { transform: translateX(18px); clip-path: inset(0 0 0 100%); } to { transform: none; clip-path: inset(0); } }
+
+  /* faq: the side card arrives, the rows are already calm */
+  body[data-page="home"] .faq__side.is-in { animation: mc-press-left .8s var(--bindu-ease) both; }
+
+  /* start: the closing band lifts as one object */
+  body[data-page="home"] #start:has(.section-head.is-in) .cta__inner { animation: mc-close .9s var(--bindu-ease) both; }
+  @keyframes mc-close {
+    from { opacity: .001; transform: translateY(26px) scale(.985); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  /* ── 4a. chrome: menus that assemble rather than snap ────────── */
+  .nav > li.is-open .mega__col { animation: mc-menu .32s var(--bindu-ease) both; }
+  .nav > li.is-open .mega__col:nth-child(2) { animation-delay: .04s; }
+  .nav > li.is-open .mega__col:nth-child(3) { animation-delay: .08s; }
+  .drawer.is-open .drawer__group { animation: mc-menu .38s var(--bindu-ease) both; }
+  .drawer.is-open .drawer__group:nth-child(2) { animation-delay: .04s; }
+  .drawer.is-open .drawer__group:nth-child(3) { animation-delay: .08s; }
+  .drawer.is-open .drawer__group:nth-child(4) { animation-delay: .12s; }
+  @keyframes mc-menu {
+    from { opacity: 0; transform: translateY(-6px); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  /* ── 4b. inner-page hero entrance ─────────────────────────────
+     One shared family: the copy settles in reading order while the
+     H1 moves on transform only. Page-specific plates and heads are
+     handled by page-motion.css. */
+  body:not([data-page="home"]) .phero__copy > * { animation: mc-hero-rise .8s var(--bindu-ease) both; }
+  body:not([data-page="home"]) .phero__title { animation-name: mc-hero-title; animation-duration: .9s; }
+  body:not([data-page="home"]) .phero__copy > :nth-child(1) { animation-delay: .02s; }
+  body:not([data-page="home"]) .phero__copy > :nth-child(2) { animation-delay: .06s; }
+  body:not([data-page="home"]) .phero__copy > :nth-child(3) { animation-delay: .10s; }
+  body:not([data-page="home"]) .phero__copy > :nth-child(4) { animation-delay: .20s; }
+  body:not([data-page="home"]) .phero__copy > :nth-child(5) { animation-delay: .28s; }
+}
+
+/* ── 5. inner-page families not covered by page-motion.css ──────── */
+
+/* hubs: every card plate opens upward, in reading order */
+.reveal-armed body:is([data-page="capabilities"],[data-page="solutions"],[data-page="industries"],[data-page="resources"],[data-page="insights"]) .pbento__cell:not(.is-in) {
+  opacity: 1; transform: none; clip-path: inset(0 0 100% 0);
+}
+body:is([data-page="capabilities"],[data-page="solutions"],[data-page="industries"],[data-page="resources"],[data-page="insights"]) .pbento__cell {
+  transition: opacity .6s var(--bindu-ease), clip-path .8s var(--bindu-ease),
+              transform var(--bindu-dur-slow) var(--bindu-ease), border-color var(--bindu-dur);
+}
+
+/* industries: the hero plate slides up from the floor */
+.reveal-armed body[data-page="industries"] .phero__art:not(.is-in) {
+  opacity: 1; transform: none; clip-path: inset(100% 0 0 0);
+}
+
+/* faq hub: rows unfold under the question that was opened */
+body[data-page="faq"] .acc details > div { animation-duration: .3s; }
+
+/* how-it-works: the step track fills from the top */
+.reveal-armed body[data-page="how-it-works"] .ptrack__step:not(.is-in) {
+  opacity: 1; transform: none; clip-path: inset(100% 0 0 0);
+}
+body[data-page="how-it-works"] .ptrack__step { transition: opacity .6s var(--bindu-ease), clip-path .7s var(--bindu-ease); }
+
+/* legal pages: no decorative motion at all — reading comfort first */
+body:is([data-page="terms"],[data-page="privacy"]) :is(.phero__art,.section-head) { transition: none; }
+
+/* ── 6. reduced motion: kill the section choreography ──────────── */
+@media (prefers-reduced-motion: reduce) {
+  body[data-page="home"] :is(.hero__inner > *,.hero__facts li,.hero__prism img,.hero__pause,.trust-strip__list > *,
+    .who-fund__col,.stats > *,.hp-copy,.hp-media,.split__copy,.panel,.cws-grid,.gate-node,.story-block,
+    .pp-card,.pilot-card,.cmp-wrap,.trust-bento > *,.faq__side,.cta__inner) { animation: none !important; }
+  body[data-page="home"] :is(.who-fund__col,.stats > *,.hp-copy,.hp-media,.split__copy,.panel,.cws-grid,
+    .gate-node,.story-block,.pp-card,.pilot-card,.cmp-wrap,.trust-bento > *,.faq__side,.cta__inner) {
+    clip-path: none !important; transform: none !important; opacity: 1 !important;
+  }
+}
