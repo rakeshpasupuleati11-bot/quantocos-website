@@ -1,43 +1,121 @@
 /* ============================================================
-   HOME COMPACT — 17 blocks folded into 9 sections, same content.
+   HOME COMPACT — nine sections, pricing forward, same information.
    Loaded on index.html only, after section-refine.css.
    Never hides content: every panel, price and stat stays reachable.
    ============================================================ */
 
-/* ---------- 1 · merged sections own no outer padding ---------- */
+/* ---------- 1 · section rhythm ---------- */
 .hc-merge { padding-block: 0; }
 .hc-merge > .section,
-.hc-merge > .stats-section,
 .hc-merge > .story-section {
-  padding-block: clamp(34px, 3vw, 50px);
+  padding-block: clamp(24px, 2.4vw, 34px);
 }
-.hc-merge .section-head { margin-bottom: clamp(20px, 2vw, 30px); }
+.hc-merge .section-head { margin-bottom: clamp(14px, 1.5vw, 20px); }
 
-/* the two standalone sections between the merges carry the same rhythm */
 #workspace,
-#how { padding-block: clamp(48px, 4vw, 62px); }
-.hc-merge .section-head--row { row-gap: 18px; }
+#how { padding-block: clamp(32px, 3vw, 44px); }
 
-/* ---------- 2 · stats: four cards, one glance ---------- */
-#facts.stats-section { padding-block: clamp(48px, 4.4vw, 68px); }
-#facts .stats { gap: 16px; }
-#facts .stat {
-  min-height: 0;
-  padding: 24px 26px;
-  gap: 4px;
+/* fit + problems share one desktop row; the model follows full width */
+@media (min-width: 1100px) {
+  section.hc-merge:has(#fit) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    align-items: stretch;
+  }
+  section.hc-merge:has(#fit) > #model { grid-column: 1 / -1; }
+  section.hc-merge:has(#fit) > #fit .who-fund { gap: 18px 22px; }
 }
-#facts .stat__num { font-size: clamp(44px, 3.6vw, 54px); line-height: 1; }
-#facts .stat__title { margin-top: 6px; font-size: clamp(19px, 1.5vw, 23px); }
-#facts .stat__desc { font-size: clamp(15px, 1.1vw, 16px); }
-#facts .facts-note { margin-top: 18px; }
+.hc-merge .section-head--row { row-gap: 14px; }
 
-/* ---------- 3 · plans: one row on desktop, swipe row on phones ---------- */
-#plans.pp-section { padding-block: clamp(52px, 4.4vw, 72px); }
-#plans .pp-head { margin-bottom: clamp(26px, 3vw, 40px); }
+/* ---------- 2 · hero: the four numbers, folded in ---------- */
+.hero__stats {
+  width: 100%;
+  max-width: 820px;
+  margin-top: clamp(14px, 2vh, 24px);
+  padding: clamp(10px, 1.3vw, 16px) clamp(12px, 1.6vw, 20px) clamp(10px, 1.3vw, 14px);
+  border-radius: 18px;
+  background: rgba(8, 11, 18, .58);
+  border: 1px solid rgba(250, 248, 242, .14);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  backdrop-filter: blur(16px) saturate(1.2);
+}
+.hero__stats .stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+}
+.hero__stats .stat {
+  min-height: 0;
+  padding: 4px 12px;
+  gap: 2px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
+}
+.hero__stats .stat + .stat { border-left: 1px solid rgba(250, 248, 242, .12); }
+.hero__stats .stat__glow { display: none; }
+.hero__stats .stat__num {
+  font-size: clamp(24px, 2.5vw, 33px);
+  line-height: 1.05;
+  color: #FFF6E2;
+}
+.hero__stats .stat__title {
+  margin-top: 2px;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: .01em;
+  color: rgba(250, 248, 242, .76);
+}
+.hero__terms {
+  margin: 8px 0 0;
+  text-align: center;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: rgba(250, 248, 242, .6);
+}
+.hero__terms a { color: rgba(242, 213, 130, .92); text-underline-offset: 2px; }
+
+/* ---------- 3 · plans: the three prices, then the planner ---------- */
+#plans.pp-section { padding-block: clamp(34px, 3.2vw, 48px); }
+#plans .pp-head { margin-bottom: clamp(18px, 2.2vw, 28px); }
 #pricing .planner,
 #pricing .section-head { margin-bottom: 0; }
 
-/* ---------- 4 · trust bento: 2×2 on phones, tighter cards ---------- */
+/* a single line of the three monthly prices, always visible on swipe layouts */
+.pp-prices { display: none; }
+@media (max-width: 940px) {
+  .pp-prices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 14px;
+  }
+  .pp-prices span {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(201, 145, 26, .35);
+    background: rgba(201, 145, 26, .07);
+    font-size: 12.5px;
+    color: rgba(247, 247, 245, .78);
+  }
+  .pp-prices b {
+    font-family: var(--bindu-font-display);
+    font-size: 16px;
+    font-weight: 600;
+    color: #F2D582;
+    letter-spacing: -.01em;
+  }
+}
+
+/* ---------- 4 · trust bento: 2×2 on phones ---------- */
 @media (max-width: 900px) {
   .trust-bento__cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .trust-bento__media { aspect-ratio: 16 / 9; }
@@ -49,10 +127,10 @@
 
 /* ---------- 5 · compare table: tighter rows ---------- */
 #compare .cmp th,
-#compare .cmp td { padding-block: 12px; }
+#compare .cmp td { padding-block: 11px; }
 
-/* ---------- 6 · gates: compact panels ---------- */
-#how .gate-stage { gap: clamp(18px, 2.4vw, 28px); }
+/* ---------- 6 · gates ---------- */
+#how .gate-stage { gap: clamp(16px, 2.2vw, 24px); }
 #how .gate-panel { min-height: 0; }
 
 /* ---------- 7 · work showcase: four cards as one tabbed stage ---------- */
@@ -64,7 +142,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin: 0 0 20px;
+  margin: 0 0 18px;
 }
 .story-tabs__btn {
   appearance: none;
@@ -93,8 +171,8 @@
 
 .story-stage.is-tabbed .storycard:not(.is-on) { display: none; }
 .story-stage.is-tabbed .storycard + .storycard { margin-top: 0; }
-.story-stage.is-tabbed .story-meter { margin-bottom: 14px; }
-.story-stage.is-tabbed .storycard { min-height: 0; padding: clamp(22px, 2.6vw, 32px); }
+.story-stage.is-tabbed .story-meter { margin-bottom: 12px; }
+.story-stage.is-tabbed .storycard { min-height: 0; padding: clamp(20px, 2.4vw, 28px); }
 .story-stage.is-tabbed .storycard__grid { min-height: 0; }
 
 /* ---------- 8 · phone density: same content, shorter page ---------- */
@@ -120,16 +198,28 @@
 
 @media (max-width: 720px) {
   .hc-merge > .section,
-  .hc-merge > .stats-section,
-  .hc-merge > .story-section { padding-block: 34px; }
-  .hc-merge .section-head { margin-bottom: 20px; }
+  .hc-merge > .story-section { padding-block: 28px; }
+  .hc-merge .section-head { margin-bottom: 16px; }
+
+  .hero__stats { margin-top: 18px; }
+  .hero__stats .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 0; }
+  .hero__stats .stat { padding: 7px 8px; }
+  .hero__stats .stat:nth-child(3) { border-left: 0; }
+  .hero__stats .stat:nth-child(n+3) { border-top: 1px solid rgba(250, 248, 242, .1); padding-top: 9px; }
+  .hero__stats .stat__num { font-size: 26px; }
+  .hero__stats .stat__title { font-size: 12px; }
 
   #compare .cmp tbody tr { padding: 12px 14px 6px; margin-bottom: 8px; }
   #compare .cmp tbody th { padding-bottom: 8px; }
-  #compare .cmp tbody td { padding: 7px 0; }
+  #compare .cmp tbody td { padding: 6px 0; }
 
-  #how .gate-panel { padding: 20px 18px; }
-  #pricing .gauge { width: 160px; height: 160px; margin: 10px auto 6px; }
+  #how .gate-panel { padding: 18px 16px; }
+
+  /* planner: the gauge stays, the ruler and spare chrome fold away */
+  #pricing .ruler { display: none; }
+  #pricing .gauge { width: 150px; height: 150px; margin: 6px auto 4px; }
+  #pricing .dctrl { padding-block: 8px; }
+  #pricing .planner__panel { padding: 16px; }
 
   .cws-benefits {
     display: grid;
@@ -137,19 +227,252 @@
     gap: 8px 16px;
   }
   .cws-benefits li { padding-block: 6px; }
+
+  #start.section--tight { padding-block: 34px; }
 }
 
 @media (max-width: 560px) {
-  #facts .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  #facts .stat { padding: 16px 15px; border-radius: 16px; }
-  #facts .stat__num { font-size: 34px; }
-  #facts .stat__title { font-size: 15px; margin-top: 4px; }
-  #facts .stat__desc { font-size: 13px; line-height: 1.35; }
-  #facts .stat__glow { opacity: .7; }
-
-  #trust .section-head { margin-bottom: 18px; }
+  #trust .section-head { margin-bottom: 16px; }
   #trust .trust-card { padding: 14px 12px; }
   #trust .trust-card__title { font-size: 16px; }
+}
+
+/* ---------- 9 · work stage: three blocks in one row on desktop ---------- */
+@media (min-width: 901px) {
+  .story-stage.is-tabbed .storycard { min-height: 0; }
+  .story-stage.is-tabbed .storycard__grid {
+    grid-template-columns: minmax(0, 30fr) minmax(0, 70fr);
+    gap: clamp(18px, 2.4vw, 30px);
+    margin-top: 14px;
+  }
+  .story-stage.is-tabbed .storycard__visual { padding: 16px; }
+  .story-stage.is-tabbed .scv svg { max-height: 112px; }
+  .story-stage.is-tabbed .storycard__title { font-size: clamp(22px, 1.9vw, 28px); }
+  .story-stage.is-tabbed .storycard__blocks {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px 18px;
+    align-content: start;
+  }
+  .story-stage.is-tabbed .story-block p { font-size: 13px; line-height: 1.45; }
+  .story-stage.is-tabbed .storycard__copy { grid-template-rows: auto auto auto; }
+}
+
+/* ---------- 10 · plans, trust and closing: less air, same content ---------- */
+#plans .pp-grid { gap: 16px; }
+#plans .pp-card { padding: clamp(20px, 2.2vw, 28px); }
+#plans .pp-list { gap: 7px; }
+#plans .pp-terms__row { padding-block: 9px; }
+#plans .pp-convert { padding-block: 14px; }
+
+.trust-bento { gap: 20px; }
+.trust-bento__media { min-height: 340px; }
+.trust-card {
+  min-height: 0;
+  gap: 8px;
+  padding: clamp(18px, 2vw, 26px);
+}
+.trust-bento__cards { gap: 16px; }
+
+#start .cta { padding-block: clamp(30px, 4.6vw, 54px); }
+#start .cta__inner { gap: 14px; }
+
+/* ---------- 11 · planner: tighter instrument (desktop and tablet only) ---------- */
+@media (min-width: 721px) {
+  #pricing .planner__head { margin-bottom: 18px; }
+  #pricing .planner__pods { margin-bottom: 16px; }
+  #pricing .gauge { width: 190px; height: 190px; }
+  #pricing .panel__stats { margin-block: 10px; }
+  #pricing .planner__panel { padding: clamp(18px, 2vw, 26px); }
+}
+
+/* ---------- 12 · phone density: same content, shorter page ---------- */
+@media (max-width: 900px) {
+  .story-stage.is-tabbed .storycard__blocks { grid-template-columns: 1fr; }
+  .story-stage.is-tabbed .storycard__grid { grid-template-columns: 1fr; }
+  .story-stage.is-tabbed .storycard__visual { min-height: 150px; }
+  .story-stage.is-tabbed .scv svg { max-height: 88px; }
+  .story-stage.is-tabbed .storycard__value { font-size: 26px; }
+  .story-stage.is-tabbed .storycard__title { font-size: 23px; }
+
+  .trust-bento { grid-template-columns: 1fr; }
+  .trust-bento__media { min-height: 200px; max-height: 240px; }
+  #trust .who-fund { gap: 18px; }
+  #trust .micro { margin-top: 14px !important; }
+}
+
+@media (max-width: 720px) {
+  .hc-merge > .section,
+  .hc-merge > .story-section { padding-block: 22px; }
+  .hc-merge .section-head { margin-bottom: 12px; }
+
+  #workspace, #how { padding-block: 28px; }
+
+  #fit .who-fund { row-gap: 14px; }
+  #problems .hp-probs { gap: 6px; }
+  #problems .hp-media--info { max-height: 300px; }
+
+  #plans .pp-card { padding: 16px; }
+  #plans .pp-list { gap: 5px; }
+  #plans .pp-terms__row { padding-block: 7px; }
+
+  #start .cta { padding-block: 26px; }
+  #start .cta .h2 { font-size: 27px; }
+  #start .cta p { font-size: 14.5px; }
+  #start .cta__inner { gap: 12px; }
+}
+
+/* ---------- 13 · phone density pass two ---------- */
+@media (max-width: 720px) {
+  /* model: two check columns; decorative pool bar folds away */
+  #model .checks {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 14px;
+  }
+  #model .checks li { padding: 8px 0; }
+  #model .checks li div { font-size: 13px; }
+  #model .split.model-split { gap: 18px; }
+  #model .pool__bar,
+  #model .pool__scale { display: none; }
+  #model .panel__rows { margin-top: 14px; }
+  #model .panel__row { padding: 8px 0; }
+  #model .panel__foot { margin-top: 10px; }
+
+  /* workspace: the media crops to a wide band */
+  #workspace .cws-media { max-height: 240px; overflow: hidden; }
+  #workspace .cws-media img { width: 100%; height: 240px; object-fit: cover; }
+  #workspace .cws-grid { gap: 18px; }
+
+  /* planner: every control keeps its stepper, chrome shrinks */
+  #pricing .dctrl { padding-block: 7px; }
+  #pricing .dctrls { gap: 0; }
+  #pricing .planner { gap: 12px; }
+  #pricing .gauge { width: 140px; height: 140px; }
+  #pricing .panel__stats { margin-block: 6px; }
+  #pricing .planner__panel { padding: 14px; }
+
+  /* comparison: short rows, labels kept */
+  #compare .versus__switch { margin-bottom: 12px; }
+  #compare .cmp__celllabel { font-size: 11px; }
+  #compare .cmp tbody tr { padding: 10px 12px 4px; margin-bottom: 6px; }
+  #compare .cmp tbody td { padding: 4px 0; }
+
+  /* questions and trust */
+  .acc summary { padding: 15px 0; font-size: 18px; }
+  .acc details > div { padding-bottom: 15px; }
+  .acc details > div p { font-size: 14px; line-height: 1.55; }
+  #trust .trust-bento { gap: 14px; }
+  #trust .who-fund { gap: 14px; }
+  #trust .who-fund p { font-size: 14px; line-height: 1.5; }
+
+  /* story visual and closing band */
+  .story-stage.is-tabbed .storycard__visual { min-height: 118px; }
+  .story-stage.is-tabbed .scv svg { max-height: 66px; }
+  #pilot-band .pilot-card { padding: 16px; }
+  #start .btn { padding-block: 13px; }
+}
+
+@media (max-width: 480px) {
+  body[data-page="home"] .h2 { font-size: clamp(25px, 7.4vw, 30px); }
+  body[data-page="home"] .lead { font-size: 15px; line-height: 1.5; }
+}
+
+/* ---------- 14 · desktop density: same composition, shorter page ---------- */
+@media (min-width: 1100px) {
+  .hc-merge > .section,
+  .hc-merge > .story-section { padding-block: 18px; }
+  #workspace, #how { padding-block: 22px; }
+  .hc-merge .section-head { margin-bottom: 14px; }
+
+  #fit .who-fund { row-gap: 14px; }
+  #problems .hp-probs { gap: 8px; }
+  #model .panel__rows { margin-top: 16px; }
+  #model .panel__row { padding: 9px 0; }
+
+  .story-stage.is-tabbed .storycard { padding: 22px 26px; }
+  .story-stage.is-tabbed .storycard__grid { margin-top: 10px; }
+  .story-stage.is-tabbed .storycard__blocks { gap: 10px 18px; }
+
+  #plans .pp-head { margin-bottom: 16px; }
+  #pricing .planner__head { margin-bottom: 12px; }
+  #pricing .dctrl { padding-block: 9px 8px; }
+  #pricing .planner__body { gap: 24px; }
+  #pricing .panel__actions { margin-top: 12px; }
+  #pricing .panel__sub { margin-top: 14px; padding-top: 12px; }
+
+  .trust-bento { gap: 18px; }
+  .trust-bento__media { min-height: 300px; }
+  .trust-bento__cards { gap: 12px; }
+  .trust-card { padding: 20px 22px; }
+  #trust .who-fund { margin-top: 22px; }
+
+  #compare .cmp th,
+  #compare .cmp td { padding-block: 9px; }
+
+  .acc summary { padding: 15px 0; }
+  .acc details > div { padding-bottom: 16px; }
+
+  #pilot-band .pilot-card { padding: 18px; }
+  #faq .cta,
+  #start .cta { padding-block: clamp(26px, 3vw, 38px); }
+}
+
+/* the hero fills most of the first screen, not all of a tall one */
+body[data-page="home"] .hero { min-height: 92svh; }
+
+/* ---------- 15 · final trim: rhythm, trust, planner, closing ---------- */
+@media (min-width: 1100px) {
+  .hc-merge > .section,
+  .hc-merge > .story-section { padding-block: 14px; }
+  .hc-merge .section-head { margin-bottom: 10px; }
+  #trust .section-head--center .h2 { font-size: clamp(28px, 3vw, 40px); }
+  #trust .who-fund__title { font-size: 19px; }
+  .story-stage.is-tabbed .story-tabs { margin-bottom: 12px; }
+  .story-stage.is-tabbed .story-meter { margin-bottom: 8px; }
+}
+
+@media (max-width: 720px) {
+  .hc-merge > .section,
+  .hc-merge > .story-section { padding-block: 16px; }
+  .hc-merge .section-head { margin-bottom: 10px; }
+
+  #trust .section-head--center .h2 { font-size: 26px; }
+  #trust .section-head { margin-bottom: 14px; }
+  #trust .trust-card { padding: 13px 12px; gap: 6px; }
+  #trust .trust-card h3 { font-size: 15px; }
+  #trust .trust-card p { font-size: 13px; line-height: 1.45; }
+  #trust .trust-bento__cards { gap: 8px; }
+  #trust .who-fund__title { font-size: 18px; }
+  #trust .who-fund { gap: 12px; }
+  #trust .who-fund__col p { font-size: 13.5px; line-height: 1.45; }
+  #trust .micro { font-size: 11.5px; }
+
+  .pp-prices { flex-wrap: wrap; overflow: visible; padding-bottom: 0; }
+  .pp-prices span { padding: 6px 10px; font-size: 11.5px; white-space: nowrap; }
+  .pp-prices b { font-size: 14.5px; }
+
+  #plans .pp-terms__row { padding-block: 6px; font-size: 13px; }
+  #plans .pp-example { font-size: 12px; }
+
+  #pricing .planner__body { gap: 12px; }
+  #pricing .gauge { margin-block: 0 2px; }
+  #pricing .planner__pods { margin-bottom: 10px; }
+
+  .story-stage.is-tabbed .storycard__blocks { gap: 10px; }
+  .story-stage.is-tabbed .story-block p { font-size: 12.5px; line-height: 1.42; }
+  .story-stage.is-tabbed .story-tabs { margin-bottom: 12px; gap: 6px; }
+  .story-tabs__btn { font-size: 12.5px; padding: 8px 12px; }
+
+  #compare .versus__head { margin-bottom: 12px; }
+  #compare .cmp thead th { padding-block: 8px; }
+
+  #pilot-band .pilot-grid { gap: 12px; }
+  #faq .faq { gap: 20px; }
+  #faq .faq__side { gap: 12px; }
+  #faq .faq__card { padding: 18px; }
+
+  #start .cta__actions { flex-direction: row; flex-wrap: wrap; gap: 10px; }
+  #start .cta__actions .btn { flex: 0 1 auto; padding-inline: 18px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
