@@ -376,3 +376,28 @@ Verified: `build.py --check` clean; `check_site.py` 80 pages 0 errors 0 warnings
 combinations with no overflow, broken images or JS errors; drawer, planner, FAQ and
 form controls respond. Rendered homepage heights match 12 of 16 capture frames within
 1.7px; the story section carries a 3935px ScrollTrigger pin spacer the capture strips.
+
+## 2026-11-30 — Motion layer (deployed, 60c6792)
+
+- `assets/v2/motion-craft.css` adds a CSS-only craft layer, loaded last on all 80 pages:
+  hero and inner-hero entrances (transform-only on the H1 so LCP is not delayed),
+  14 distinct homepage section identities, trust-strip scroll-driven reveal behind
+  `@supports`, and menu, drawer, accordion, tab, filter, footer and media micro-states.
+- `page-motion.css` re-linked with `?v=1` on the 79 non-home pages; `wire_motion.py`
+  applied it idempotently. No new library, no second IntersectionObserver, no new tokens.
+- Every hidden state rides the existing `motion.js` `.is-in` class, so a failed script
+  leaves the page complete; reduced motion disables every added rule.
+- Verified: `build.py --check` clean; `check_site.py` 80 · 0/0; `qa_browser.py` 217/217;
+  `inner_check.py` 56 page/viewport combinations clean; homepage clean at 7 viewports;
+  reduced-motion context shows no animation and visible content.
+- Live Lighthouse (mobile lab): home 98/100/100/100 (LCP 1.4 s, CLS 0, TBT 150 ms),
+  pricing 100/100/100/100 (LCP 1.5 s, CLS 0, TBT 50 ms).
+- Conversion layer unchanged and still config-gated: no endpoint, booking URL, analytics
+  ID, consent copy, CRM or proof assets are supplied, so the honest mailto fallback,
+  the interim contact page and the event bus with no destination remain. The event
+  contract in `conversion.js` covers page_view, cta_click, pod_select, calc_use,
+  pricing_view, capability_view, form_start, form_error, generate_lead and the consent
+  pair; the master-prompt names map onto these without duplicate events.
+- Remaining scorecard dimensions are not scored: lead capture, trust and conversion
+  readiness cannot exceed the evidence available until the owner answers
+  `_planning/proof-intake.md` (sections C and D) and supplies proof (A and B).

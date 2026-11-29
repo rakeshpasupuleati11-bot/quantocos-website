@@ -14,7 +14,7 @@ Baseline checkpoint: `eb6c597` (design restoration). Tag: `motion-baseline-eb6c5
 | P7 responsive | verified | homepage 7 viewports clean; inner 8 pages × 7 clean |
 | P8 reduced motion + a11y | verified | reduce context: no animation, content visible; keyboard paths unchanged |
 | P9 regression | done for batch | build --check clean; check_site 0/0; qa_browser 217/217 |
-| P10 deploy | pending this batch | — |
+| P10 deploy | done | commit `60c6792` pushed; live Pages verified |
 
 ## Motion families in use
 
@@ -29,3 +29,16 @@ Baseline checkpoint: `eb6c597` (design restoration). Tag: `motion-baseline-eb6c5
 - No new library, no second IntersectionObserver, no new tokens.
 - Every hidden state is gated on `.reveal-armed`/`.is-in`; without JS the page renders complete.
 - Reduced motion disables every rule added; nothing relies on animation to be readable.
+
+## Checkpoint — 2026-11-30
+
+- Phase: complete. P1–P10 deployed on `main`, live at
+  https://rakeshpasupuleati11-bot.github.io/quantocos-website/
+- Commit: `60c6792` (80 HTML wired, `motion-craft.css`, `page-motion.css`, this file).
+- Verified: `build.py --check` clean; `check_site.py` 80 · 0/0; `qa_browser.py` 217/217;
+  inner 56 viewport checks clean; homepage 7 viewports clean; reduced-motion context
+  shows no animation with all content visible.
+- Measured Lighthouse (live, mobile lab, local JSON in `QA/lh-motion-*.json`):
+  home 98/100/100/100, LCP 1.4 s, CLS 0 · pricing 100/100/100/100, LCP 1.5 s, CLS 0.
+- Next action: none in this program. Deeper per-section GSAP choreography for the
+  pinned deliverables stage is optional and not started.
