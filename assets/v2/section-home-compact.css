@@ -1,0 +1,158 @@
+/* ============================================================
+   HOME COMPACT — 17 blocks folded into 9 sections, same content.
+   Loaded on index.html only, after section-refine.css.
+   Never hides content: every panel, price and stat stays reachable.
+   ============================================================ */
+
+/* ---------- 1 · merged sections own no outer padding ---------- */
+.hc-merge { padding-block: 0; }
+.hc-merge > .section,
+.hc-merge > .stats-section,
+.hc-merge > .story-section {
+  padding-block: clamp(34px, 3vw, 50px);
+}
+.hc-merge .section-head { margin-bottom: clamp(20px, 2vw, 30px); }
+
+/* the two standalone sections between the merges carry the same rhythm */
+#workspace,
+#how { padding-block: clamp(48px, 4vw, 62px); }
+.hc-merge .section-head--row { row-gap: 18px; }
+
+/* ---------- 2 · stats: four cards, one glance ---------- */
+#facts.stats-section { padding-block: clamp(48px, 4.4vw, 68px); }
+#facts .stats { gap: 16px; }
+#facts .stat {
+  min-height: 0;
+  padding: 24px 26px;
+  gap: 4px;
+}
+#facts .stat__num { font-size: clamp(44px, 3.6vw, 54px); line-height: 1; }
+#facts .stat__title { margin-top: 6px; font-size: clamp(19px, 1.5vw, 23px); }
+#facts .stat__desc { font-size: clamp(15px, 1.1vw, 16px); }
+#facts .facts-note { margin-top: 18px; }
+
+/* ---------- 3 · plans: one row on desktop, swipe row on phones ---------- */
+#plans.pp-section { padding-block: clamp(52px, 4.4vw, 72px); }
+#plans .pp-head { margin-bottom: clamp(26px, 3vw, 40px); }
+#pricing .planner,
+#pricing .section-head { margin-bottom: 0; }
+
+/* ---------- 4 · trust bento: 2×2 on phones, tighter cards ---------- */
+@media (max-width: 900px) {
+  .trust-bento__cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .trust-bento__media { aspect-ratio: 16 / 9; }
+}
+@media (max-width: 560px) {
+  .trust-bento__cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .trust-card { padding: 16px 14px; }
+}
+
+/* ---------- 5 · compare table: tighter rows ---------- */
+#compare .cmp th,
+#compare .cmp td { padding-block: 12px; }
+
+/* ---------- 6 · gates: compact panels ---------- */
+#how .gate-stage { gap: clamp(18px, 2.4vw, 28px); }
+#how .gate-panel { min-height: 0; }
+
+/* ---------- 7 · work showcase: four cards as one tabbed stage ---------- */
+#deliverables-title { text-wrap: balance; }
+
+.story-tabs { display: none; }
+
+.story-stage.is-tabbed .story-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 20px;
+}
+.story-tabs__btn {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, .16);
+  background: rgba(255, 255, 255, .03);
+  color: rgba(247, 247, 245, .82);
+  font: inherit;
+  font-size: 14px;
+  letter-spacing: .01em;
+  padding: 9px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color .25s var(--bindu-ease), color .25s var(--bindu-ease), border-color .25s var(--bindu-ease);
+}
+.story-tabs__btn:hover { border-color: rgba(231, 185, 74, .55); color: #fff; }
+.story-tabs__btn[aria-pressed="true"] {
+  background: #E7B94A;
+  border-color: #E7B94A;
+  color: #0B0B0B;
+  font-weight: 600;
+}
+.story-tabs__btn:focus-visible {
+  outline: 2px solid #F2D582;
+  outline-offset: 3px;
+}
+
+.story-stage.is-tabbed .storycard:not(.is-on) { display: none; }
+.story-stage.is-tabbed .storycard + .storycard { margin-top: 0; }
+.story-stage.is-tabbed .story-meter { margin-bottom: 14px; }
+.story-stage.is-tabbed .storycard { min-height: 0; padding: clamp(22px, 2.6vw, 32px); }
+.story-stage.is-tabbed .storycard__grid { min-height: 0; }
+
+/* ---------- 8 · phone density: same content, shorter page ---------- */
+@media (max-width: 940px) {
+  /* three plans become one swipeable row; the next card peeks to show it */
+  #plans .pp-grid {
+    display: flex;
+    gap: 14px;
+    max-width: none;
+    margin: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 2px;
+    padding: 2px 2px 12px;
+    -webkit-overflow-scrolling: touch;
+  }
+  #plans .pp-card {
+    flex: 0 0 min(86%, 400px);
+    scroll-snap-align: start;
+  }
+}
+
+@media (max-width: 720px) {
+  .hc-merge > .section,
+  .hc-merge > .stats-section,
+  .hc-merge > .story-section { padding-block: 34px; }
+  .hc-merge .section-head { margin-bottom: 20px; }
+
+  #compare .cmp tbody tr { padding: 12px 14px 6px; margin-bottom: 8px; }
+  #compare .cmp tbody th { padding-bottom: 8px; }
+  #compare .cmp tbody td { padding: 7px 0; }
+
+  #how .gate-panel { padding: 20px 18px; }
+  #pricing .gauge { width: 160px; height: 160px; margin: 10px auto 6px; }
+
+  .cws-benefits {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 16px;
+  }
+  .cws-benefits li { padding-block: 6px; }
+}
+
+@media (max-width: 560px) {
+  #facts .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  #facts .stat { padding: 16px 15px; border-radius: 16px; }
+  #facts .stat__num { font-size: 34px; }
+  #facts .stat__title { font-size: 15px; margin-top: 4px; }
+  #facts .stat__desc { font-size: 13px; line-height: 1.35; }
+  #facts .stat__glow { opacity: .7; }
+
+  #trust .section-head { margin-bottom: 18px; }
+  #trust .trust-card { padding: 14px 12px; }
+  #trust .trust-card__title { font-size: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story-tabs__btn { transition: none; }
+  #plans .pp-grid { scroll-behavior: auto; }
+}

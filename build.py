@@ -25,6 +25,8 @@ def pages():
         rel = f.relative_to(ROOT)
         if len(rel.parts) > 2 or "partials" in rel.parts:
             continue
+        if any(part.startswith("_") for part in rel.parts[:-1]):
+            continue  # private planning, never published
         if f.name.startswith(SKIP_NAMES):
             continue
         if f.name.endswith(".backup.html"):
