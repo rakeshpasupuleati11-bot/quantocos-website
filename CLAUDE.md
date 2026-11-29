@@ -92,6 +92,14 @@ Every verified change ships to the live site; finished work must never exist onl
 - Never force-push, rewrite history, or create another project folder, repo, branch or URL.
 - Never claim completion until the live site serves the verified changes.
 
+## Budget and cadence
+
+- Work in batches; report only in the compact form: Phase / Completed / Pages / Tests / Budget /
+  Blockers / Next. Keep replies under 150 words unless blocked.
+- One analysis per question. Reuse earlier findings instead of re-reading.
+- Do not invent token, Lighthouse or timing numbers. Measure, or say "not measured".
+- Test only the components a change touches; run one full regression before deploying.
+
 ## Working conventions
 
 - Windows/PowerShell environment. Paths use forward slashes in shell tools.

@@ -360,3 +360,19 @@ Known gap: `.sig-chaos` and `.sig-arch` remain hidden below 768px. Both are
 lists at every width; a mobile-specific static drawing is not built.
 Follow-up `ce2f022`: below 768px inner diagrams keep a 520px minimum and scroll inside
 their bordered frame, holding labels at 10.7 effective pixels with no sideways page scroll.
+
+## 2026-11-30 — Design restoration to the 27 Nov baseline (42cd996)
+
+The 28 Nov redesign (6 sections, editorial type scale, brand SVG plates) was reverted.
+`index.html` restored from `42cd996`, the last build matching the Figma capture taken
+27 Nov 21:06 IST. Palette returned to the original `#C9911A` gold (was `#C9A44C`).
+Inner pages: hero and bento art back to the original photography, `page-motion.css`
+link removed (motion is `motion.js` again). Kept: credit-pool chart values
+(120/240/360), the contact hero stat wording that avoids a delivery-time promise,
+and `section-inner.css` diagram/motion additions.
+
+Verified: `build.py --check` clean; `check_site.py` 80 pages 0 errors 0 warnings;
+`qa_browser.py` 217 page/width combinations 0 failing; inner pages 56 viewport
+combinations with no overflow, broken images or JS errors; drawer, planner, FAQ and
+form controls respond. Rendered homepage heights match 12 of 16 capture frames within
+1.7px; the story section carries a 3935px ScrollTrigger pin spacer the capture strips.

@@ -8,7 +8,7 @@
 body[data-page] .phero__art { transition: opacity .7s var(--bindu-ease), clip-path 1s var(--bindu-ease), filter .8s var(--bindu-ease); }
 body[data-page] .section-head { transition: opacity .7s var(--bindu-ease), clip-path 1s var(--bindu-ease), transform .7s var(--bindu-ease), filter .8s var(--bindu-ease); }
 body[data-page] .pbento__cell { transition: opacity .6s var(--bindu-ease), clip-path .8s var(--bindu-ease), transform var(--bindu-dur-slow) var(--bindu-ease), box-shadow var(--bindu-dur-slow), border-color var(--bindu-dur) var(--bindu-ease); }
-body[data-page] .pbento__cell:hover { border-color: rgba(201,164,76,.42); }
+body[data-page] .pbento__cell:hover { border-color: rgba(201,145,26,.42); }
 
 /* ── capability-creative: gallery mat, plates open upward ─────── */
 .reveal-armed body[data-page="capability-creative"] .phero__art:not(.is-in) {

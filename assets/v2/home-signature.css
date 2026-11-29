@@ -8,17 +8,17 @@
 .sig-liquid i { position: absolute; display: block; border-radius: 50%; filter: blur(58px); will-change: transform; }
 .sig-liquid i:nth-child(1) {
   top: -14%; right: -8%; width: 72vw; height: 58vw; max-width: 1180px; max-height: 860px;
-  background: radial-gradient(closest-side, rgba(242,213,130,.62), rgba(201,164,76,.28) 44%, rgba(201,164,76,.08) 64%, transparent 78%);
+  background: radial-gradient(closest-side, rgba(242,213,130,.62), rgba(201,145,26,.28) 44%, rgba(201,145,26,.08) 64%, transparent 78%);
   animation: sig-flow-a 38s ease-in-out infinite alternate;
 }
 .sig-liquid i:nth-child(2) {
   bottom: -26%; right: 6%; width: 52vw; height: 42vw; max-width: 860px; max-height: 620px;
-  background: radial-gradient(closest-side, rgba(242,213,130,.40), rgba(201,164,76,.14) 52%, transparent 78%);
+  background: radial-gradient(closest-side, rgba(242,213,130,.40), rgba(201,145,26,.14) 52%, transparent 78%);
   animation: sig-flow-b 46s ease-in-out infinite alternate;
 }
 .sig-liquid i:nth-child(3) {
   top: 18%; left: -18%; width: 46vw; height: 40vw; max-width: 720px; max-height: 560px;
-  background: radial-gradient(closest-side, rgba(201,164,76,.16), transparent 70%);
+  background: radial-gradient(closest-side, rgba(201,145,26,.16), transparent 70%);
   animation: sig-flow-a 54s ease-in-out infinite alternate-reverse;
 }
 .sig-liquid b {
@@ -55,7 +55,7 @@ html.sig-armed .h6-hero__title .sig-w { display: inline-block; will-change: tran
   position: relative; margin: 0 0 clamp(24px, 3vw, 36px); padding: 10px;
   border: 1px solid var(--bindu-line-dark); border-radius: var(--bindu-r-md);
   background:
-    radial-gradient(70% 120% at 50% 0%, rgba(201,164,76,.07), transparent 62%),
+    radial-gradient(70% 120% at 50% 0%, rgba(201,145,26,.07), transparent 62%),
     linear-gradient(180deg, var(--bindu-void-1), var(--bindu-void));
   overflow: hidden;
 }
@@ -71,12 +71,12 @@ html.sig-armed .h6-hero__title .sig-w { display: inline-block; will-change: tran
 .sig-chaos text { font-family: var(--bindu-font-mono, ui-monospace, monospace); }
 .c-chip rect { fill: var(--bindu-void-2); stroke: var(--bindu-line-strong, rgba(247,247,245,.18)); }
 .c-chip text { fill: var(--bindu-on-dark-2); font-size: 12px; letter-spacing: .06em; text-anchor: middle; }
-.c-chip--hot rect { stroke: rgba(201,164,76,.55); }
+.c-chip--hot rect { stroke: rgba(201,145,26,.55); }
 .c-chip--hot text { fill: var(--bindu-soma-light); }
-.c-frame { fill: none; stroke: rgba(201,164,76,.55); stroke-width: 1.2; }
+.c-frame { fill: none; stroke: rgba(201,145,26,.55); stroke-width: 1.2; }
 .c-frame-label { fill: var(--bindu-soma); font-size: 11px; letter-spacing: .18em; text-anchor: middle; }
 .c-frame-sub { fill: var(--bindu-on-dark-2); font-size: 10px; letter-spacing: .12em; text-anchor: middle; }
-.c-rule { stroke: rgba(201,164,76,.35); stroke-width: 1; stroke-dasharray: 4 6; }
+.c-rule { stroke: rgba(201,145,26,.35); stroke-width: 1; stroke-dasharray: 4 6; }
 
 /* ── 03 · sticky capability deck ───────────────────────────── */
 .h6-deck { display: grid; grid-template-columns: 212px minmax(0,1fr); gap: clamp(20px, 3vw, 44px); align-items: start; }
@@ -109,7 +109,7 @@ html.sig-armed .h6-hero__title .sig-w { display: inline-block; will-change: tran
 }
 .h6-card::before {
   content: ""; position: absolute; inset: 0 0 auto; height: 2px; border-radius: var(--bindu-r-lg) var(--bindu-r-lg) 0 0;
-  background: linear-gradient(90deg, var(--bindu-soma), rgba(201,164,76,.15) 46%, transparent 80%);
+  background: linear-gradient(90deg, var(--bindu-soma), rgba(201,145,26,.15) 46%, transparent 80%);
   opacity: .7;
 }
 .h6-card__idx {
@@ -122,20 +122,20 @@ html.sig-armed .h6-hero__title .sig-w { display: inline-block; will-change: tran
 .sig-arch {
   position: relative; margin: 0 0 clamp(20px, 2.6vw, 30px); padding: 12px;
   border: 1px solid var(--bindu-line-dark); border-radius: var(--bindu-r-md);
-  background: radial-gradient(60% 100% at 50% 0%, rgba(201,164,76,.06), transparent 66%), var(--bindu-void);
+  background: radial-gradient(60% 100% at 50% 0%, rgba(201,145,26,.06), transparent 66%), var(--bindu-void);
   overflow: hidden;
 }
 .sig-arch svg { display: block; width: 100%; height: auto; }
 .sig-arch text { font-family: var(--bindu-font-mono, ui-monospace, monospace); }
 .a-box { fill: var(--bindu-void-1); stroke: var(--bindu-line-strong, rgba(247,247,245,.18)); }
-.a-box--pod { fill: url(#arch-pod-fill); stroke: rgba(201,164,76,.42); }
+.a-box--pod { fill: url(#arch-pod-fill); stroke: rgba(201,145,26,.42); }
 .a-label { fill: var(--bindu-soma); font-size: 10px; letter-spacing: .18em; }
 .a-sub { fill: var(--bindu-on-dark-2); font-size: 10.5px; letter-spacing: .02em; }
 .a-mod { fill: var(--bindu-void); stroke: var(--bindu-line-dark); }
 .a-mod-label { fill: var(--bindu-on-dark-2); font-size: 10px; letter-spacing: .04em; text-anchor: middle; }
 .a-gate circle { fill: var(--bindu-void); stroke: var(--bindu-line-strong, rgba(247,247,245,.2)); }
 .a-gate text { fill: var(--bindu-on-dark-2); font-size: 8.5px; letter-spacing: .08em; text-anchor: middle; }
-.a-wire { fill: none; stroke: rgba(201,164,76,.5); stroke-width: 1.2; stroke-dasharray: 3 5; }
+.a-wire { fill: none; stroke: rgba(201,145,26,.5); stroke-width: 1.2; stroke-dasharray: 3 5; }
 .a-trace { fill: none; stroke: var(--bindu-soma); stroke-width: 1.6; stroke-linecap: round; }
 .a-plate { fill: var(--bindu-void-1); stroke: var(--bindu-line-dark); }
 .a-plate-label { fill: var(--bindu-on-dark-2); font-size: 9.5px; letter-spacing: .06em; }
@@ -152,7 +152,7 @@ html.sig-armed .h6-hero__title .sig-w { display: inline-block; will-change: tran
   padding: 9px 13px; margin-top: 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
   transition: border-color var(--bindu-dur) var(--bindu-ease), color var(--bindu-dur) var(--bindu-ease);
 }
-.h6-plan__toggle:hover { border-color: rgba(201,164,76,.5); color: var(--bindu-on-dark); }
+.h6-plan__toggle:hover { border-color: rgba(201,145,26,.5); color: var(--bindu-on-dark); }
 .h6-plan__toggle:focus-visible { outline: 2px solid var(--bindu-soma); outline-offset: 3px; }
 .h6-plan__toggle i { font-style: normal; display: inline-block; transition: transform var(--bindu-dur) var(--bindu-ease); color: var(--bindu-soma); }
 .h6-plan.is-open .h6-plan__toggle i { transform: rotate(45deg); }
@@ -169,7 +169,7 @@ html.sig-armed .h6-hero__title .sig-w { display: inline-block; will-change: tran
 }
 .h6-plan__more li b { font-family: var(--bindu-font-mono, monospace); font-size: 10.5px; font-weight: 500; color: var(--bindu-on-dark); white-space: nowrap; }
 .h6-plan__more a { display: inline-block; margin-top: 10px; font-size: 12px; color: var(--bindu-soma-light); text-decoration: underline; text-underline-offset: 3px; }
-.h6-plan.is-open { border-color: rgba(201,164,76,.42); }
+.h6-plan.is-open { border-color: rgba(201,145,26,.42); }
 
 /* ── 06 · masked proof + editorial close ───────────────────── */
 .h6-proof { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0 0 clamp(20px, 2.6vw, 30px); }
