@@ -401,3 +401,51 @@ form controls respond. Rendered homepage heights match 12 of 16 capture frames w
 - Remaining scorecard dimensions are not scored: lead capture, trust and conversion
   readiness cannot exceed the evidence available until the owner answers
   `_planning/proof-intake.md` (sections C and D) and supplies proof (A and B).
+
+## 2026-11-30 — Commercial readiness audit (no layout change)
+
+Scope: the 30 sitemap pages at `aa546ba`. No page content, layout or motion was modified.
+New verifiers: `QA/commercial_audit.py`, `QA/config_check.py`.
+
+- **Content and commerce.** 30/30 pages: exactly one H1, canonical present, title 10–60
+  characters. 0 banned phrases. 270 `$` tokens checked against `site-facts.json`: 0 outside
+  the facts; the five decimal amounts on `pricing.html` are exact `$25/credit` catalog math
+  ($37.50, $87.50, $431.25 ×2, $718.75). Primary button present 30/30; "Book a Discovery Call"
+  appears on 30/30.
+- **Conversion wiring.** With no config: no GA4 script, no consent banner, no endpoint, and
+  the mailto notice is visible. With a test config: endpoint applied and the notice hidden,
+  consent banner shown, GA4 loaded only after "Allow", mock 2xx produced exactly one
+  `generate_lead` and the real success message, booking CTAs rewrote to the scheduler URL,
+  0 page errors. Only configuration values are missing.
+- **Regression.** `qa_browser.py` 217 page/width combinations, 0 failing.
+- **Owner dependencies.** Consolidated into one table with formats and placements:
+  `_planning/OWNER-INPUTS.md` (12 items, reply template included).
+- **Defects needing no owner input:** none found; nothing changed.
+
+### Scorecard — verified, partial and blocked
+
+Method: score = 10 × defined checks passed ÷ checks defined, for dimensions with a
+measurable checklist. Dimensions without evidence are not scored, by design.
+
+| Dimension | Target | Result | Basis |
+|---|---:|---:|---|
+| Performance | 9.5 | 9.8 | Live Lighthouse lab: home 98/100/100/100 (LCP 1.4 s, CLS 0, TBT 150 ms); pricing 100/100/100/100 (LCP 1.5 s, CLS 0, TBT 50 ms). Two representative pages. |
+| Accessibility | 9.5 | 9.5 | axe WCAG 2.0–2.2 A+AA, 30 pages × 2 widths: 0 violations (27 Nov, before decorative motion layer); reduced-motion and keyboard paths re-verified 30 Nov; no manual screen-reader run. |
+| Mobile responsiveness | 9.8 | 9.8 | 217/217 browser combinations, 56 inner page/viewport checks, 7 homepage viewports; 0 failing, 0 overflow. |
+| SEO (automated) | 10 | 10 | 30/30 one H1, canonical, title length; sitemap 30 URLs, robots reference, JSON-LD parse (27 Nov); meta descriptions ≤155 verified 27 Nov. |
+| Commercial offering | 9.8 | 9.5 | 6/6 checks: prices, credits, pilot, rate, scoped pods, banned claims; deduction for the unconfirmed unused-credit policy. |
+| Homepage structure | 9.5 | 9.5 | 17/17 sections, hero and final CTA, planner and comparator live, one H1. |
+| Motion quality (technical) | 9.5 | 9.5 | 14 section identities + 2 entrances; reduced-motion disables all; no-JS pages complete; no added library. Aesthetic judgement not measured. |
+| Content quality | 9.7 | 9.0 (partial) | Mechanical checks 100% (0 banned phrases, headings, titles); voice and clarity not re-measured this pass. |
+| ICP alignment | 9.8 | 9.0 (partial) | Buyer named in hero and contact (owner-run US companies, 10–200); per-page audience fit not measured. |
+| Visual design | 9.5 | not scored | Layouts approved 27 Nov and render clean; no objective rubric applied. |
+| Problem–solution clarity | 9.8 | not scored | Editorial judgement; no evidence produced this pass. |
+| Conversion readiness | 9.8 | blocked | Items 1–4 of `_planning/OWNER-INPUTS.md`; wiring proven with a mock. |
+| Lead capture reliability | 9.8 | blocked | Mock 2xx → one lead, 404 → error and no lead (27 Nov and 30 Nov); no live endpoint. |
+| Subscription journey | 9.8 | blocked | Plan → contact prefill works; purchase flow is intentionally absent. |
+| Trust and credibility | 9.5 | blocked | No case studies, logos, testimonials or team photos supplied (baseline 5.8). |
+| Conversion measurement | 10 | blocked | Event contract ready; no analytics destination, so 0 events are recorded live. |
+| Overall website | 9.5 | not scored | Composite of the above; cannot be averaged while three groups are unscored. |
+
+Nothing above is a conversion rate, revenue figure or customer result; no business outcome
+has been measured because no analytics destination exists yet.
