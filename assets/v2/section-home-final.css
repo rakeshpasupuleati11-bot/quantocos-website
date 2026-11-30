@@ -183,7 +183,12 @@
   color: rgba(250, 248, 242, .6);
 }
 
-.pricing-facts__terms a { color: rgba(242, 213, 130, .92); text-underline-offset: 2px; }
+.pricing-facts__terms a {
+  color: rgba(242, 213, 130, .92);
+  text-decoration: underline;
+  text-decoration-thickness: .06em;
+  text-underline-offset: 2px;
+}
 
 @media (max-width: 720px) {
   .pricing-facts .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
