@@ -1,0 +1,254 @@
+/* ============================================================
+   HOME FINAL — trust marquee, editorial problem/solution pair,
+   and the four commercial numbers moved into pricing.
+   Loaded on index.html only, after section-home-compact.css.
+   ============================================================ */
+
+/* ---------- 1 · trust marquee ---------- */
+
+.tm {
+  position: relative;
+  background: #000;
+  border-block: 1px solid rgba(255, 255, 255, .07);
+  overflow: hidden;
+}
+
+.tm__viewport {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+
+.tm__track {
+  display: flex;
+  width: max-content;
+  animation: tm-slide 46s linear infinite;
+  will-change: transform;
+}
+
+.tm__group {
+  display: flex;
+  align-items: center;
+  gap: clamp(26px, 3vw, 50px);
+  margin: 0;
+  padding: 0 clamp(13px, 1.5vw, 25px);
+  min-height: 66px;
+  list-style: none;
+}
+
+.tm__group li {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  white-space: nowrap;
+  font-size: clamp(13px, 1vw, 15px);
+  font-weight: 500;
+  letter-spacing: .005em;
+  color: rgba(250, 248, 242, .9);
+}
+
+.tm__group li::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 1px;
+  background: #E7B94A;
+  transform: rotate(45deg);
+  opacity: .95;
+}
+
+@keyframes tm-slide {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-50%, 0, 0); }
+}
+
+.tm:hover .tm__track,
+.tm:focus-within .tm__track,
+.tm[data-paused="true"] .tm__track {
+  animation-play-state: paused;
+}
+
+/* soft black scrim so the moving words never collide with the pause control */
+.tm::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  right: 0;
+  width: clamp(58px, 7vw, 86px);
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0), #000 64%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.tm__pause {
+  position: absolute;
+  top: 50%;
+  right: clamp(8px, 1.6vw, 20px);
+  transform: translateY(-50%);
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid rgba(231, 185, 74, .35);
+  background: rgba(0, 0, 0, .82);
+  color: #E7B94A;
+  cursor: pointer;
+}
+
+.tm__pause:hover { border-color: rgba(231, 185, 74, .75); }.tm__pause:focus-visible { outline: 2px solid #F2D582; outline-offset: 3px; }
+
+.tm__i { display: block; width: 11px; height: 11px; fill: currentColor; }
+.tm__i--play { display: none; }
+.tm[data-paused="true"] .tm__i--pause { display: none; }
+.tm[data-paused="true"] .tm__i--play { display: block; }
+
+@media (max-width: 640px) {
+  .tm__group { gap: 22px; padding-inline: 11px; min-height: 60px; }
+  .tm__group li { font-size: 12.5px; gap: 9px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tm__track { animation: none; transform: none; width: 100%; justify-content: center; }
+  .tm__group {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 22px;
+    min-height: 0;
+    padding: 14px clamp(16px, 5vw, 40px);
+  }
+  .tm__group[aria-hidden="true"] { display: none; }
+  .tm__viewport { -webkit-mask-image: none; mask-image: none; }
+  .tm__pause { display: none; }
+  .tm::after { display: none; }
+}
+
+/* ---------- 2 · the four numbers, now inside pricing ---------- */
+
+.pricing-facts {
+  max-width: 860px;
+  margin: 0 auto clamp(18px, 2.4vw, 28px);
+  padding: clamp(12px, 1.6vw, 18px) 0;
+  border-block: 1px solid rgba(250, 248, 242, .12);
+}
+
+.pricing-facts .stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+}
+
+.pricing-facts .stat {
+  min-height: 0;
+  padding: 2px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 2px;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
+}
+
+.pricing-facts .stat + .stat { border-left: 1px solid rgba(250, 248, 242, .12); }
+.pricing-facts .stat__glow { display: none; }
+
+.pricing-facts .stat__num {
+  margin: 0;
+  font-size: clamp(24px, 2.4vw, 32px);
+  line-height: 1.05;
+  color: #FFF6E2;
+}
+
+.pricing-facts .stat__title {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: .01em;
+  color: rgba(250, 248, 242, .76);
+}
+
+.pricing-facts__terms {
+  margin: 10px 0 0;
+  text-align: center;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: rgba(250, 248, 242, .6);
+}
+
+.pricing-facts__terms a { color: rgba(242, 213, 130, .92); text-underline-offset: 2px; }
+
+@media (max-width: 720px) {
+  .pricing-facts .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pricing-facts .stat { padding: 7px 8px; }
+  .pricing-facts .stat:nth-child(3) { border-left: 0; }
+  .pricing-facts .stat:nth-child(n+3) {
+    border-top: 1px solid rgba(250, 248, 242, .1);
+    padding-top: 9px;
+  }
+  .pricing-facts .stat__num { font-size: 26px; }
+  .pricing-facts .stat__title { font-size: 12px; }
+}
+
+/* ---------- 3 · problem and solution, one editorial pair ---------- */
+
+.home-editorial .section-head--center {
+  max-width: 760px;
+  margin-bottom: clamp(20px, 2.6vw, 32px);
+}
+
+.home-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2.4vw, 30px);
+  align-items: stretch;
+}
+
+.home-pair__item {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+  border-radius: 18px;
+}
+
+.home-pair__item .hp-info { min-height: 0; flex: 1; }
+.home-pair__item--panel .panel { flex: 1; justify-content: center; }
+
+.home-pair__cap {
+  margin: 0;
+  text-align: center;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: rgba(245, 244, 239, .66);
+  text-wrap: pretty;
+}
+
+.home-pair__k {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #E7B94A;
+}
+
+.home-editorial__more {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 28px;
+  margin: clamp(18px, 2.4vw, 28px) 0 0;
+}
+
+@media (max-width: 860px) {
+  .home-pair { grid-template-columns: 1fr; gap: 18px; }
+}
